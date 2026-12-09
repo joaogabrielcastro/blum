@@ -19,7 +19,7 @@ const ReportsMonthFilter = ({
     <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
       <div className="flex flex-col gap-2">
         <label htmlFor="reports-month" className="text-sm font-medium text-ink">
-          Mês
+          Período
         </label>
         <select
           id="reports-month"
