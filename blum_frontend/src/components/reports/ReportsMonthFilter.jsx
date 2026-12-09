@@ -1,12 +1,3 @@
-import { defaultMonthKey } from "../../hooks/useReportsData";
-
-const pillClass = (active) =>
-  `min-w-fit rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors ${
-    active
-      ? "bg-brand text-white"
-      : "bg-surface-muted text-ink hover:bg-zinc-200"
-  }`;
-
 const selectClass =
   "min-h-10 w-full rounded-xl border border-edge bg-surface px-3 py-2 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30";
 
@@ -14,8 +5,6 @@ const ReportsMonthFilter = ({
   selectedMonthKey,
   onMonthChange,
   monthOptions,
-  onGoToPreviousMonth,
-  onGoToCurrentMonth,
   userRole,
   sellerFilterKey,
   onSellerFilterChange,
@@ -29,35 +18,22 @@ const ReportsMonthFilter = ({
   <div className="space-y-4">
     <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium text-ink">Período</span>
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={onGoToCurrentMonth}
-            className={pillClass(selectedMonthKey === defaultMonthKey)}
-          >
-            Mês atual
-          </button>
-          <button
-            type="button"
-            onClick={onGoToPreviousMonth}
-            className={pillClass(false)}
-          >
-            Mês anterior
-          </button>
-          <select
-            value={selectedMonthKey}
-            onChange={(e) => onMonthChange(e.target.value)}
-            className={`${selectClass} sm:w-auto`}
-            aria-label="Selecionar mês"
-          >
-            {monthOptions.map((opt) => (
-              <option key={opt.key} value={opt.key}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        <label htmlFor="reports-month" className="text-sm font-medium text-ink">
+          Período
+        </label>
+        <select
+          id="reports-month"
+          value={selectedMonthKey}
+          onChange={(e) => onMonthChange(e.target.value)}
+          className={`${selectClass} sm:w-56`}
+          aria-label="Selecionar mês"
+        >
+          {monthOptions.map((opt) => (
+            <option key={opt.key} value={opt.key}>
+              {opt.label}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-2 lg:max-w-2xl">

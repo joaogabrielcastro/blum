@@ -15,7 +15,6 @@ import ListPageSkeleton from "../components/ListPageSkeleton";
 import {
   orderSellerUserKey,
   formatOrderDateLabel,
-  monthYearKey,
   orderFinishedAt,
   orderTotalPrice,
   orderTotalCommission,
@@ -27,7 +26,7 @@ import {
 } from "../utils/commissionReportPdf";
 import { buildPdfFile, downloadPdfFile } from "../utils/pdfDownload";
 import { useToast } from "../context/ToastContext";
-import { useReportsData, defaultMonthKey } from "../hooks/useReportsData";
+import { useReportsData } from "../hooks/useReportsData";
 import { useReportsMetrics } from "../hooks/useReportsMetrics";
 import {
   canUseFeature,
@@ -236,16 +235,6 @@ const ReportsPage = ({ userRole, userId, subscription }) => {
     }
   };
 
-  const goToPreviousMonth = () => {
-    setSelectedMonthKey(
-      monthYearKey(previousMonth.year, previousMonth.month),
-    );
-  };
-
-  const goToCurrentMonth = () => {
-    setSelectedMonthKey(defaultMonthKey);
-  };
-
   const handleSaveTarget = async () => {
     const amount = parseFloat(String(targetDraft).replace(",", "."));
     if (!Number.isFinite(amount) || amount < 0) return;
@@ -296,8 +285,6 @@ const ReportsPage = ({ userRole, userId, subscription }) => {
           selectedMonthKey={selectedMonthKey}
           onMonthChange={setSelectedMonthKey}
           monthOptions={monthOptions}
-          onGoToPreviousMonth={goToPreviousMonth}
-          onGoToCurrentMonth={goToCurrentMonth}
           userRole={userRole}
           sellerFilterKey={sellerFilterKey}
           onSellerFilterChange={(value) => {
